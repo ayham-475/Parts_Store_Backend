@@ -21,7 +21,6 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('plateform_backend.urls')),
 ]
 
 # عندما انشء حساب يقوم بعرض الرسال جاري انشاء الحساب فقط وكانه لم يستطع تجاوز المرحلة 
