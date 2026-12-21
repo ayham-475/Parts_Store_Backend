@@ -21,6 +21,11 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+path("api/v1/auth/", include("app.users.auth_urls")), 
+
+
+
 ]
 
+ # أو app.users.urls
 # عندما انشء حساب يقوم بعرض الرسال جاري انشاء الحساب فقط وكانه لم يستطع تجاوز المرحلة 
