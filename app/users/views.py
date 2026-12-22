@@ -7,10 +7,18 @@ from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from django.views.decorators.csrf import csrf_exempt    
+from django.contrib.auth import authenticate   #: دالة ذكية من ديجانغو تأخذ الإيميل والباسورد، وتقوم بفحصهما وتشفيرهما برمجياً لمطابقتهما مع المخزن في قاعدة البيانات.
+from .serializers import UserSerializer
+
+from .selectors import get_user_by_identifier
+from .services import login_service
+
+
 
 User = get_user_model()
 
-
+@csrf_exempt
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def register(request):
@@ -92,3 +100,35 @@ def register(request):
         },
         status=status.HTTP_201_CREATED,
     )
+
+# منطق تسجيل الدخول للمستخدم
+@csrf_exempt
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def login(request):
+    data = request.data
+    identifier = data.get("identifier")
+    password = data.get("password")
+
+    if not identifier or not password:
+        return Response(
+            {"error": "رقم الهاتف و كلمة المرور غير صحيحان"},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    user, token = login_service(identifier=identifier, password=password)
+
+    if user is not None:
+        user_data = UserSerializer(user).data
+        return Response(
+            {
+                "token": token.key,
+                "user": user_data,
+            },
+            status=status.HTTP_200_OK,
+        )
+    else:
+        return Response(
+            {"error": "البريد الإلكتروني أو كلمة المرور غير صحيحة."},
+            status=status.HTTP_401_UNAUTHORIZED,
+        )

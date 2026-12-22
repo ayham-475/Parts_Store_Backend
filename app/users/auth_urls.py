@@ -6,6 +6,8 @@ urlpatterns = [
 
     # مسارات المصادقة والأمان
     path("register/", views.register, name="register"),
+    path("login/", views.login, name="login"),
+
     
     # مسارات بيانات الحساب والإعدادات
    
