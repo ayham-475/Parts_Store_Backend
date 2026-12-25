@@ -14,3 +14,5 @@ def login_service(*, identifier: str, password: str):
 
     token, _ = Token.objects.get_or_create(user=user)
     return user, token
+
+    
