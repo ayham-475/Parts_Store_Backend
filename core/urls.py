@@ -21,7 +21,11 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-path("api/v1/auth/", include("app.users.auth_urls")), 
+path("api/v1/auth/", include("apps.users.auth_urls")), 
+path("api/v1/auth/", include("apps.catalog.urls")), 
+path("api/v1/auth/", include("apps.catalog.Products.urls")), 
+path("api/v1/auth/", include("apps.vehicles.urls")), 
+path("api/v1/auth/", include("apps.inventory.urls")), 
 
 
 

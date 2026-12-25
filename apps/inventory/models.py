@@ -1,8 +1,9 @@
+
+
 from django.conf import settings
 from django.db import models
-from app.products.models import Product
+from apps.catalog.Products.models import Product
 class Inventory(models.Model):
-
     product = models.OneToOneField(
         Product,
         on_delete=models.PROTECT,
@@ -12,17 +13,18 @@ class Inventory(models.Model):
     quantity_reserved = models.PositiveIntegerField(default=0)
     low_stock_threshold = models.PositiveIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         db_table = "inventory"
         indexes = [
             models.Index(
-                    fields=["quantity_on_hand", "low_stock_threshold"],
-                    name="idx_inventory_low_stock",
-                ),
-                 ]
+                fields=["quantity_on_hand", "low_stock_threshold"],
+                name="idx_inventory_low_stock",
+            ),
+        ]
 
-        def __str__(self):
-             return f"Inventory - {self.product.sku} ({self.quantity_on_hand})"
+    def __str__(self):
+        return f"Inventory - {self.product.sku} ({self.quantity_on_hand})"
 
 
 class InventoryMovement(models.Model):
@@ -74,4 +76,4 @@ class InventoryMovement(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.movement_type} ({self.quantity_delta}) - {self.inventory.product.sku}";
+        return f"{self.movement_type} ({self.quantity_delta}) - {self.inventory.product.sku}"

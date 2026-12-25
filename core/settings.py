@@ -8,6 +8,15 @@ SECRET_KEY = "django-insecure-change-this-key-for-development"
 DEBUG = True
 ALLOWED_HOSTS = []
 AUTH_USER_MODEL = "users.CustomUser"
+LOCAL_APPS = [
+
+    "apps.users",
+
+    "apps.vehicles",
+    "apps.catalog",
+    "apps.inventory",
+
+]
 # APPLICATIONS
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -18,8 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "rest_framework.authtoken",
-    "app.users",
-    "corsheaders",
+   *LOCAL_APPS,
 
 ]
 
