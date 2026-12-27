@@ -11,7 +11,7 @@ AUTH_USER_MODEL = "users.CustomUser"
 LOCAL_APPS = [
 
     "apps.users",
-
+    "apps.catalog.Products",
     "apps.vehicles",
     "apps.catalog",
     "apps.inventory",

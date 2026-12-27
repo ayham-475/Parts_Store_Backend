@@ -18,20 +18,21 @@ class Product(models.Model):
         UNKNOWN = "unknown", "غير محدد"
 
     # Relationships
+ # Relationships
     master_part = models.ForeignKey(
-        "MasterPart",
+        "catalog.MasterPart",
         on_delete=models.PROTECT,
         related_name="products",
     )
     part_number = models.ForeignKey(
-        "PartNumber",
+        "catalog.PartNumber",
         on_delete=models.PROTECT,
         null=True,
         blank=True,
         related_name="products",
     )
     part_brand = models.ForeignKey(
-        "PartBrand",
+        "catalog.PartBrand",
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
